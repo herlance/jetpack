@@ -1,0 +1,34 @@
+/*
+** EPITECH PROJECT, 2024
+** B-NWP-400-COT-4-1-jetpack-feller.agla
+** File description:
+** main.c
+*/
+
+#include <SFML/Graphics.h>
+#include <stdio.h>
+
+int main() 
+{
+    sfVideoMode mode = {1920, 1080, 128};
+    sfRenderWindow *window = sfRenderWindow_create(mode, "JETPACK", sfResize | sfClose, NULL);
+
+    if (!window) {
+        printf("Erreur lors de la création de la fenêtre SFML\n");
+        return 1;
+    }
+
+    while (sfRenderWindow_isOpen(window)) {
+        sfEvent event;
+        while (sfRenderWindow_pollEvent(window, &event)) {
+            if (event.type == sfEvtClosed)
+                sfRenderWindow_close(window);
+        }
+
+        sfRenderWindow_clear(window, sfBlack);
+        sfRenderWindow_display(window);
+    }
+
+    sfRenderWindow_destroy(window);
+    return 0;
+}
