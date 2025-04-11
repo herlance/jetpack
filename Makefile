@@ -5,19 +5,21 @@
 ## Makefile
 ##
 
-SRV_SRC = $(wildcard *.c)
-CLI_SRC = $(wildcard *.c)
+SRV_SRC = $(wildcard src/server/*.c)
+
+CLI_SRC =  $(wildcard src/client/*.c)
 
 SRV_OBJ= jetpack_server
 CLI_OBJ = jetpack_client
+LIBS = -lcsfml-graphics -lcsfml-window -lcsfml-system
 
 all: server client
 
 server:
-	$(CC) $(CFLAGS) -o $(SRV_OBJ) $(SRV_SRC) -lcsfml-graphics -lcsfml-window -lcsfml-system
+	$(CC) $(CFLAGS) -o $(SRV_OBJ) $(SRV_SRC) $(LIBS)
 
 client:
-	$(CC) $(CFLAGS) -o $(CLI_OBJ) $(CLI_SRC) -lcsfml-graphics -lcsfml-window -lcsfml-system
+	$(CC) $(CFLAGS) -o $(CLI_OBJ) $(CLI_SRC) $(LIBS)
 
 clean:
 	rm -f $(SRV_OBJ) $(CLI_OBJ)

@@ -5,10 +5,18 @@
 ** main.c
 */
 
-#include <SFML/Graphics.h>
-#include <stdio.h>
+#include "../../include/my.h"
 
-int main(void)
+
+void closed(sfRenderWindow *window, sfEvent event)
+{
+    while (sfRenderWindow_pollEvent(window, &event)) {
+        if (event.type == sfEvtClosed)
+                sfRenderWindow_close(window);
+    }
+}
+
+int main(int ac, char **av)
 {
     sfEvent event;
     sfVideoMode mode = {1920, 1080, 128};
@@ -20,10 +28,7 @@ int main(void)
         return 1;
     }
     while (sfRenderWindow_isOpen(window)) {
-        while (sfRenderWindow_pollEvent(window, &event)) {
-            if (event.type == sfEvtClosed)
-                sfRenderWindow_close(window);
-        }
+        closed(window, event);
         sfRenderWindow_clear(window, sfBlack);
         sfRenderWindow_display(window);
     }
