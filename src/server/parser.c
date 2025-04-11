@@ -12,7 +12,6 @@ char *parse(char *filename)
     char *str = malloc(sizeof(char) * MAP_SIZE);
     int fd = open(filename, O_RDONLY);
     int rd = read(fd, str, MAP_SIZE);
-
     return str;
     free(str);
 }
