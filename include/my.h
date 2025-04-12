@@ -22,7 +22,7 @@ typedef struct player_s {
     int x;
     int y;
     int score;
-    bool status;
+    bool state;
     bool flying;
     char *filename;
     char skin;
@@ -36,5 +36,6 @@ char **get_map(char *filename);
 player_t init_palyer(player_t player, char *filename, int i);
 void init_game(player_t player);
 void check_player(char *str);
+void game_prim(player_t player, int lines, int cols, char **map);
 
 #endif
