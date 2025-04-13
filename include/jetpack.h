@@ -35,6 +35,7 @@
         sfView *view;
         sfTexture *texture_bg;
         sfSprite *sprite_bg;
+        sfSprite *sprite;
         sfTexture *texture_coin;
         sfSprite *sprite_coin;
         sfTexture *texture_obstacle;
@@ -42,8 +43,9 @@
         player_t player1;
         player_t player2;
         map_t map;
+        sfMusic *music;
         sfVector2f map_pos;
-        bool running;
+        sfMusic* newMusic;
     } jet_t;
     
     void set_window(jet_t *game);

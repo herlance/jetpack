@@ -11,7 +11,7 @@ CLI_SRC =  $(wildcard src/client/*.c)
 
 SRV_OBJ= jetpack_server
 CLI_OBJ = jetpack_client
-LIBS = -lcsfml-graphics -lcsfml-window -lcsfml-system -g3 -lm
+LIBS = -lcsfml-audio -lcsfml-graphics -lcsfml-window -lcsfml-system -g3 -lm
 
 all: server client
 
