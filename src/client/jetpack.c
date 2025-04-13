@@ -2,36 +2,63 @@
 ** EPITECH PROJECT, 2024
 ** B-NWP-400-COT-4-1-jetpack-feller.agla
 ** File description:
-** main.c
+** jetpack.c
 */
 
-#include "../../include/my.h"
+#include "../../include/jetpack.h"
+#include <stdio.h>
+#include <pthread.h>
+#include <string.h>
+#include <stdlib.h>
 
-
-void closed(sfRenderWindow *window, sfEvent event)
+void set_window(jet_t *game)
 {
-    while (sfRenderWindow_pollEvent(window, &event)) {
-        if (event.type == sfEvtClosed)
-                sfRenderWindow_close(window);
+    sfVideoMode mode = {1920, 1080, 32};
+    game->window = sfRenderWindow_create(mode, "JETPACK", sfClose, NULL);
+    sfRenderWindow_setFramerateLimit(game->window, 60);
+    game->view = sfView_create();
+}
+
+void set_texture(jet_t *game)
+{
+    game->texture_bg = sfTexture_createFromFile("assets/images/background.png", NULL);
+    game->sprite_bg = sfSprite_create();
+    sfSprite_setTexture(game->sprite_bg, game->texture_bg, sfTrue);
+}
+
+void game_loop(jet_t *game)
+{
+    while (sfRenderWindow_isOpen(game->window)) {
+        sfEvent event;
+        while (sfRenderWindow_pollEvent(game->window, &event)) {
+            if (event.type == sfEvtClosed || 
+                (event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape)) {
+                sfRenderWindow_close(game->window);
+            }
+        }
+        set_texture(game);
+        sfRenderWindow_clear(game->window, sfBlack);
+        sfSprite_setScale(game->sprite_bg, (sfVector2f){3, 5});
+        sfSprite_setPosition(game->sprite_bg, (sfVector2f){0, -500});
+        sfRenderWindow_drawSprite(game->window, game->sprite_bg, NULL);
+        sfRenderWindow_display(game->window);
     }
 }
 
-int main(int ac, char **av)
+void destroy_window(jet_t *game)
 {
-    sfEvent event;
-    sfVideoMode mode = {1920, 1080, 128};
-    sfRenderWindow *window = sfRenderWindow_create
-        (mode, "JETPACK", sfResize | sfClose, NULL);
+    sfTexture_destroy(game->texture_bg);
+    sfSprite_destroy(game->sprite_bg);
+    sfRenderWindow_destroy(game->window);
+}
 
-    if (!window) {
-        printf("Erreur lors de la création de la fenêtre SFML\n");
-        return 1;
-    }
-    while (sfRenderWindow_isOpen(window)) {
-        closed(window, event);
-        sfRenderWindow_clear(window, sfBlack);
-        sfRenderWindow_display(window);
-    }
-    sfRenderWindow_destroy(window);
+int main(void)
+{
+    jet_t game;
+
+    set_window(&game);
+    set_texture(&game);
+    game_loop(&game);
+    destroy_window(&game);
     return 0;
 }
