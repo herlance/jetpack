@@ -12,6 +12,7 @@
 void set_window(jet_t *game)
 {
     sfVideoMode mode = {1920, 1080, 32};
+
     game->window = sfRenderWindow_create(mode, "JETPACK", sfClose, NULL);
     sfRenderWindow_setFramerateLimit(game->window, 60);
 }
@@ -19,7 +20,8 @@ void set_window(jet_t *game)
 void set_texture(jet_t *game)
 {
     game->sprite_bg = sfSprite_create();
-    game->texture_bg = sfTexture_createFromFile("assets/images/background.png", NULL);
+    game->texture_bg = sfTexture_createFromFile("assets/images/background.png"
+        , NULL);
     sfSprite_setTexture(game->sprite_bg, game->texture_bg, sfTrue);
     game->music = sfMusic_createFromFile("assets/song/theme.ogg");
     sfMusic_setLoop(game->music, sfTrue);
@@ -28,14 +30,10 @@ void set_texture(jet_t *game)
 
 void game_loop(jet_t *game)
 {
+    sfEvent event;
+
     while (sfRenderWindow_isOpen(game->window)) {
-        sfEvent event;
-        while (sfRenderWindow_pollEvent(game->window, &event)) {
-            if (event.type == sfEvtClosed || 
-                (event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape)) {
-                sfRenderWindow_close(game->window);
-            }
-        }
+        loop_s(event, game);
         sfRenderWindow_clear(game->window, sfBlack);
         sfSprite_setScale(game->sprite_bg, (sfVector2f){3, 5});
         sfSprite_setPosition(game->sprite_bg, (sfVector2f){0, -500});
@@ -56,10 +54,10 @@ void destroy_window(jet_t *game)
 int main(void)
 {
     jet_t game;
+
     set_window(&game);
     set_texture(&game);
     game_loop(&game);
     destroy_window(&game);
-
     return 0;
 }
