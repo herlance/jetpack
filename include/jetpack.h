@@ -33,9 +33,11 @@ typedef struct jet_s {
     sfVector2f position;
     int frame;
     sfSprite *sprite_bg;
+    sfSprite *sprite_bgd;
     sfTexture *texture_bg;
+    sfTexture *texture_bgd;
     sfSprite *sprite_droit;
-    sfTexture *texture_droit;
+    sfTexture *texp;
     sfSprite *sprite_haut;
     sfTexture *texture_haut;
     sfTexture *texture_coin;
@@ -60,5 +62,12 @@ void update_game_state(jet_t *game);
 void game_loop(jet_t *game);
 void destroy_window(jet_t *game);
 void set_texture(jet_t *game);
+void events(jet_t *game);
+void init_game_t(jet_t *game);
+void game_loop(jet_t *game);
+void destroy_window(jet_t *game);
+void init_player_droit(jet_t *player);
+void update_player_droit(jet_t *player, float time);
+void manage_view_map(jet_t *d);
 
 #endif

@@ -16,6 +16,7 @@
     #include <stdbool.h>
     #include <SFML/Graphics.h>
     #include <stdio.h>
+    #include "jetpack.h"
 
 typedef struct player_s {
     int id;
@@ -25,7 +26,6 @@ typedef struct player_s {
     bool state;
     bool flying;
     char *filename;
-    char skin;
 } player_t;
 
 char *parse(char *filename);
