@@ -55,6 +55,9 @@ void game_start(player_t *players, client_t *clients, coo_t coo)
 {
     while (players[0].state && players[1].state) {
         for (int i = 0; i < MAX_CLIENTS; i++) {
+            if (parse_action_jump(clients->buffer)) {
+                players[i].flying = true;
+            }
             game_prim(players, clients, coo, i);
         }
         if (players[0].x >= coo.cols || players[1].x >= coo.cols) {

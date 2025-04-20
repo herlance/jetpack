@@ -23,6 +23,7 @@
 typedef struct {
     int fd;
     int id;
+    char *buffer;
 } client_t;
 
 typedef struct coo {
