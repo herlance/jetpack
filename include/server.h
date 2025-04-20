@@ -73,8 +73,12 @@ bool parse_action_collision(const char *msg);
 void message_sender(int fd, const char *msg);
 bool starts_with(const char *str, const char *start);
 int init_server(int port);
+int accept_players(int server_fd, client_t *clients);
 int accept_client(int server_fd);
 void handle_client(int client_fd);
 void *client_handler(void *arg);
+void parse_args(int ac, char **av, int *port, char **map_path);
+void usage(const char *str);
+void start_game(client_t *clients, char *filename);
 
 #endif

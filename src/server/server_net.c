@@ -29,12 +29,6 @@ int accept_client(int server_fd)
 {
     struct sockaddr_in client_addr;
     socklen_t addrlen = sizeof(client_addr);
-    int client_fd = accept(server_fd,
-        (struct sockaddr *)&client_addr, &addrlen);
 
-    if (client_fd < 0) {
-        perror("Erreur d'acceptation du client");
-        return -1;
-    }
-    return client_fd;
+    return accept(server_fd, (struct sockaddr *)&client_addr, &addrlen);
 }

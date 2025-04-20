@@ -30,6 +30,7 @@ int accept_players(int server_fd, client_t *clients)
     printf("Serveur démarré. En attente de joueurs...\n");
     for (int i = 0; i < MAX_CLIENTS; i++) {
         fd = accept_client(server_fd);
+        printf("accept_client: %d\n", fd);
         if (fd < 0) {
             perror("Erreur lors de l'acceptation d'un client");
             return 84;
