@@ -26,6 +26,5 @@ int connect_client(char *ip, int port)
         close(sock);
         return 84;
     }
-    close(sock);
     return sock;
 }

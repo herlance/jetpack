@@ -26,20 +26,24 @@ void parse_args(int ac, char **av, int *port, char **map_path)
 int accept_players(int server_fd, client_t *clients)
 {
     int fd = 0;
+    int players = 0;
 
     printf("Serveur démarré. En attente de joueurs...\n");
-    for (int i = 0; i < MAX_CLIENTS; i++) {
-        fd = accept_client(server_fd);
-        printf("accept_client: %d\n", fd);
-        if (fd < 0) {
-            perror("Erreur lors de l'acceptation d'un client");
-            return 84;
-        }
-        clients[i].fd = fd;
-        clients[i].id = i;
-        send_waiting(fd);
-        printf("Client %d connecté.\n", i + 1);
+    while (players < 2) {
+    fd = accept_client(server_fd);
+    if (fd < 0) {
+    return 84;
     }
+    clients[players].fd = fd;
+    clients[players].id = players;
+    send_waiting(fd);
+    printf("Client %d connecté.\n", (players + 1));
+    players++;
+    if (players < 2) {
+    printf("En attente d'un deuxième joueur...\n");
+    }
+    }
+    printf("Deux joueurs connectés. Le jeu peut commencer !\n");
     return 0;
 }
 
@@ -47,9 +51,10 @@ void start_game(client_t *clients, char *filename)
 {
     player_t players[MAX_CLIENTS];
     coo_t coo;
+    int i = 0;
 
     coo.map = get_map(filename);
-    for (int i = 0; i < MAX_CLIENTS; i++) {
+    for (i; i < MAX_CLIENTS; i++) {
         send_game_started(clients[i].fd);
         players[i] = init_palyer(players[i], i);
     }

@@ -10,6 +10,9 @@
 int init_server(int port)
 {
     int server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    int opt = 1;
+
+    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
     struct sockaddr_in addr = {
         .sin_family = AF_INET,
         .sin_addr.s_addr = INADDR_ANY,

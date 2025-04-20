@@ -64,7 +64,7 @@ int main(int ac, char **av)
     }
     game.sock = 0;
     pthread_mutex_init(&game.lock, NULL);
-    game.sock = connect_client(av[1], atoi(av[2]));
+    game.sock = connect_client((av[1]), atoi(av[2]));
     if (game.sock < 0 || game.sock == 84)
         return 84;
     start_game(game);
