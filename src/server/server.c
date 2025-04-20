@@ -56,23 +56,3 @@ void start_game(client_t *clients, char *filename)
     coo.cols = nb_cols(parse(filename));
     game_start(players, clients, coo);
 }
-
-int main(int ac, char **av)
-{
-    int port = 0;
-    char *map_path = NULL;
-    client_t clients[MAX_CLIENTS];
-    int server_fd = init_server(port);
-
-    parse_args(ac, av, &port, &map_path);
-    if (server_fd < 0)
-    return 84;
-    if (accept_players(server_fd, clients) < 0)
-    return 84;
-    start_game(clients, map_path);
-    printf("Game can start !\n");
-    for (int i = 0; i < MAX_CLIENTS; i++)
-        close(clients[i].fd);
-    close(server_fd);
-    return 0;
-}
