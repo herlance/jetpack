@@ -7,12 +7,21 @@
 
 #ifndef JETPACK_H
     #define JETPACK_H
+    #define MAP_WIDTH 100
+    #define MAP_HEIGHT 30
+
     #include <SFML/Graphics.h>
     #include <SFML/Window.h>
     #include <SFML/System.h>
     #include <SFML/Audio.h>
     #include <stdbool.h>
     #include <stdlib.h>
+    #include <stdio.h>
+    #include <pthread.h>
+    #include <unistd.h>
+    #include <string.h>
+    #include <netinet/in.h>
+    #include <arpa/inet.h>
 
 typedef struct jet_s {
     sfEvent event;
@@ -34,7 +43,7 @@ typedef struct jet_s {
     sfSprite *sprite_bg;
     sfTexture *texture_bg;
     sfSprite *sprite_coin;
-    sfTexture *texture_coin;
+    sfTexture *texc;
     sfSprite *sprite_droit;
     sfTexture *texp;
     sfSprite *sprite_haut;
@@ -60,7 +69,10 @@ typedef struct jet_s {
     float elapsed_time1;
     sfSprite **coins;
     sfVector2f *coin_positions;
-    int coin_count;       
+    int coin_count;
+    int sock;
+    pthread_mutex_t lock;
+    int player_id;
 } jet_t;
 
 void pos(jet_t *player);
@@ -78,5 +90,9 @@ void destroy_window(jet_t *game);
 void init_player_droit(jet_t *player);
 void update_player_droit(jet_t *player, float time);
 void manage_view_map(jet_t *d);
+int connect_client(char *ip, int port);
+void net_suit(int id, int x, int y, jet_t *game);
+
+
 
 #endif

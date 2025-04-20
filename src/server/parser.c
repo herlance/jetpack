@@ -5,7 +5,7 @@
 ** parser.c
 */
 
-#include "../../include/my.h"
+#include "../../include/server.h"
 
 char *parse(char *filename)
 {

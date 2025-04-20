@@ -57,6 +57,12 @@
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
-    "jetpack.h": "c"
+    "jetpack.h": "c",
+    "inet.h": "c",
+    "my_protocol.h": "c",
+    "stdio.h": "c",
+    "server.h": "c",
+    "client.h": "c",
+    "graphics.h": "c"
   }
 }

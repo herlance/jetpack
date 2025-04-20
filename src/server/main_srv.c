@@ -5,10 +5,10 @@
 ** main_srv.c
 */
 
-#include "../../include/my.h"
+#include "../../include/server.h"
 
-int main(int ac, char **av)
-{
-    check_player(av[1]);
-    return 0;
-}
+// int main(int ac, char **av)
+// {
+//     check_player(av[1]);
+//     return 0;
+// }

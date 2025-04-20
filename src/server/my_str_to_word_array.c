@@ -5,7 +5,7 @@
 ** my_str_to_word_array.c
 */
 
-#include "../../include/my.h"
+#include "../../include/server.h"
 
 int nb_lines(char const *str)
 {

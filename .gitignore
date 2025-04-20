@@ -1,5 +1,5 @@
-assets/maps/basic.map
 coding-style-reports.log
-.vscode/c_cpp_properties.json
-.vscode/launch.json
-.vscode/settings.json
+*.vscode
+*.pdf
+*.log
+.gitignore

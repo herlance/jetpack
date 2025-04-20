@@ -5,9 +5,7 @@
 ** jetpack.c
 */
 
-#include "../../include/jetpack.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include "../../include/client.h"
 
 void set_window(jet_t *game)
 {
@@ -36,11 +34,10 @@ void init_player_droit(jet_t *player)
     player->sprite_coin = sfSprite_create();
     player->sprite_droit = sfSprite_create();
     player->texp = sfTexture_createFromFile("assets/images/psheet.png", NULL);
-    player->texture_coin =
-    sfTexture_createFromFile("assets/images/coins_sprite_sheet.png", NULL);
-    sfSprite_setTexture(player->sprite_coin, player->texture_coin, sfTrue);
+    player->texc = sfTexture_createFromFile("assets/images/csheet.png", NULL);
+    sfSprite_setTexture(player->sprite_coin, player->texc, sfTrue);
     sfSprite_setTexture(player->sprite_droit, player->texp, sfTrue);
-    sfSprite_setScale(player->sprite_coin, (sfVector2f){0.5, 0.5});
+    sfSprite_setScale(player->sprite_coin, (sfVector2f){0.2, 0.2});
     player->velocity = (sfVector2f){0, 0};
     player->velocity1 = (sfVector2f){0, 0};
     player->position_droit = (sfVector2f){200.0f, 700.0f};
@@ -52,28 +49,12 @@ void init_player_droit(jet_t *player)
 
 void pos(jet_t *player)
 {
-    player->speed = 300.0f;
     player->current_frame = 0;
     player->current_frame1 = 0;
     player->frame_duration = 0.15f;
     player->frame_duration1 = 0.10f;
-    player->elapsed_time = 0.0f;
+    player->elapsed_time = 1.0f;
     player->elapsed_time1 = 1.0f;
     sfSprite_setPosition(player->sprite_droit, player->position_droit);
     sfSprite_setPosition(player->sprite_coin, player->position_coin);
-    sfSprite_setTextureRect(player->sprite_droit, player->frame_rect);
-    sfSprite_setTextureRect(player->sprite_coin, player->frame_rect1);
-}
-
-int main(void)
-{
-    jet_t game;
-
-    set_window(&game);
-    init_player_droit(&game);
-    set_texture(&game);
-    init_game_t(&game);
-    game_loop(&game);
-    destroy_window(&game);
-    return 0;
 }
