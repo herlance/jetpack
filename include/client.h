@@ -17,7 +17,6 @@
     #include <stdbool.h>
     #include <stdlib.h>
     #include <stdio.h>
-    #include <pthread.h>
     #include <unistd.h>
     #include <string.h>
     #include <netinet/in.h>
@@ -71,7 +70,6 @@ typedef struct jet_s {
     sfVector2f *coin_positions;
     int coin_count;
     int sock;
-    pthread_mutex_t lock;
     int player_id;
 } jet_t;
 

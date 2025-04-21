@@ -8,7 +8,7 @@
 #ifndef _MY_H
     #define _MY_H
     #define MAP_SIZE 1000
-    #define MAX_CLIENTS 2
+    #define MAX_CLIENTS 150
     #include <stdio.h>
     #include <stdlib.h>
     #include <unistd.h>

@@ -41,8 +41,6 @@ void game_loop(jet_t *game)
 
     while (sfRenderWindow_isOpen(game->window)) {
         events(game);
-        pthread_mutex_lock(&game->lock);
-        pthread_mutex_unlock(&game->lock);
         manage_view_map(game);
         delta_time = sfTime_asSeconds(sfClock_restart(game->clock));
         update_player_droit(game, delta_time);
