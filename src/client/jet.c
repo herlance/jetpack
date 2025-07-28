@@ -43,11 +43,53 @@ void game_loop(jet_t *game)
         events(game);
         manage_view_map(game);
         delta_time = sfTime_asSeconds(sfClock_restart(game->clock));
-        update_player_droit(game, delta_time);
+        // Nettoyage + fond
         sfRenderWindow_clear(game->window, sfBlack);
         sfRenderWindow_drawSprite(game->window, game->sprite_bg, NULL);
         sfRenderWindow_drawSprite(game->window, game->sprite_coin, NULL);
-        sfRenderWindow_drawSprite(game->window, game->sprite_droit, NULL);
+        // Décollage
+        if (sfKeyboard_isKeyPressed(sfKeySpace) && !game->isFlying && game->position_droit.y >= 700.0f) {
+            game->velocityY = -800.0f;
+            game->isFlying = sfTrue;
+        }
+
+        // Gestion du vol
+        if (game->isFlying) {
+            game->velocityY += game->gravity * delta_time;
+            game->position_droit.y += game->velocityY * delta_time;
+
+            update_player_vol(game, delta_time);
+            sfSprite_setPosition(game->sprite_vol, game->position_droit);
+            sfRenderWindow_drawSprite(game->window, game->sprite_vol, NULL);
+
+            // Atterrissage
+            if (game->position_droit.y >= 700.0f) {
+                game->position_droit.y = 700.0f;
+                game->velocityY = 0.0f;
+                game->isFlying = sfFalse;
+            }
+        }
+        else {
+            // Mise à jour des états spéciaux
+            game->isCrouching = sfKeyboard_isKeyPressed(sfKeyA);
+            game->isElectrocuted = sfKeyboard_isKeyPressed(sfKeyE);
+
+            if (game->isElectrocuted) {
+                update_player_elec(game, delta_time);
+                sfSprite_setPosition(game->sprite_elec, game->position_droit);
+                sfRenderWindow_drawSprite(game->window, game->sprite_elec, NULL);
+            }
+            else if (game->isCrouching) {
+                update_player_down(game, delta_time);
+                sfSprite_setPosition(game->sprite_down, game->position_droit);
+                sfRenderWindow_drawSprite(game->window, game->sprite_down, NULL);
+            }
+            else {
+                update_player_droit(game, delta_time);
+                sfSprite_setPosition(game->sprite_droit, game->position_droit);
+                sfRenderWindow_drawSprite(game->window, game->sprite_droit, NULL);
+            }
+        }
         sfRenderWindow_display(game->window);
     }
 }

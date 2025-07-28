@@ -71,6 +71,30 @@ typedef struct jet_s {
     int coin_count;
     int sock;
     int player_id;
+    sfIntRect frame_rect_vol;
+    int current_frame_vol;
+    float elapsed_time_vol;
+    float frame_duration_vol;
+    sfSprite *sprite_vol;
+    sfBool isFlying;
+    float velocityY;
+    float gravity;
+    // Ligne 3 — abaissement
+    sfSprite *sprite_down;
+    sfIntRect frame_rect_down;
+    int current_frame_down;
+    float elapsed_time_down;
+    float frame_duration_down;
+    sfBool isCrouching;
+
+    // Ligne 4 — électrocution
+    sfSprite *sprite_elec;
+    sfIntRect frame_rect_elec;
+    int current_frame_elec;
+    float elapsed_time_elec;
+    float frame_duration_elec;
+    sfBool isElectrocuted;
+
 } jet_t;
 
 void pos(jet_t *player);
@@ -86,11 +110,12 @@ void init_game_t(jet_t *game);
 void game_loop(jet_t *game);
 void destroy_window(jet_t *game);
 void init_player_droit(jet_t *player);
+//void init_player_droit1(jet_t *player);
 void update_player_droit(jet_t *player, float time);
 void manage_view_map(jet_t *d);
 int connect_client(char *ip, int port);
 void net_suit(int id, int x, int y, jet_t *game);
-
-
-
+void update_player_vol(jet_t *player, float time);
+void update_player_down(jet_t *player, float time);
+void update_player_elec(jet_t *player, float time);
 #endif
